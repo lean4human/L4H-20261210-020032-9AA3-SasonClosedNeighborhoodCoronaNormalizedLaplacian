@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graphs are finite, simple and undirected.",
+      "id": "finite-graphs",
+      "lean_fragment": "  ∀ (V V' W : Type) [Fintype V] [Fintype V'] [Fintype W]\n    [DecidableEq V] [DecidableEq V'] [DecidableEq W]\n    (G₁ : SimpleGraph V) (G₂ : SimpleGraph V') (H : SimpleGraph W)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj] [DecidableRel H.Adj]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $G_1$ and $G_2$ are regular",
+      "id": "regularity",
+      "lean_fragment": "    (G₁ : SimpleGraph V) (G₂ : SimpleGraph V') (H : SimpleGraph W)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj] [DecidableRel H.Adj]\n    (d₁ d₂ : ℕ),\n    G₁.IsRegularOfDegree d₁ → G₂.IsRegularOfDegree d₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $G_1$ and $G_2$ are regular and their real adjacency characteristic polynomials agree.",
+      "id": "adjacency-cospectrality",
+      "lean_fragment": "    (G₁.adjMatrix ℝ).charpoly = (G₂.adjMatrix ℝ).charpoly →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "retain $G$, attach a disjoint copy of $H$ at each vertex $v$ of $G$, and join every vertex in that copy to $v$ and all neighbors of $v$ in $G$.",
+      "id": "closed-neighborhood-corona",
+      "lean_fragment": "def SasonCorona.corona {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) :\n    SimpleGraph (V ⊕ (V × W)) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inl v, .inr (u, _) => v = u ∨ G.Adj v u\n    | .inr (v, _), .inl u => u = v ∨ G.Adj u v\n    | .inr (v, w), .inr (u, z) => v = u ∧ H.Adj w z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal L(K)=D_K^{-1/2}(D_K-A_K)D_K^{-1/2},",
+      "id": "normalized-laplacian",
+      "lean_fragment": "noncomputable def SasonCorona.normalizedLaplacian {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  SasonCorona.degreeScale G *\n    (diagonal (fun v => (G.degree v : ℝ)) - G.adjMatrix ℝ) *\n    SasonCorona.degreeScale G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the inverse square-root degree is set to zero at isolated vertices.",
+      "id": "isolated-vertices",
+      "lean_fragment": "noncomputable def SasonCorona.inverseSqrtDegree {V : Type} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℝ :=\n  if G.degree v = 0 then 0 else (Real.sqrt (G.degree v : ℝ))⁻¹\n\nnoncomputable def SasonCorona.degreeScale {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  diagonal (SasonCorona.inverseSqrtDegree G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi_{\\mathcal L(C(G_1,H))}&=\\chi_{\\mathcal L(C(G_2,H))},",
+      "id": "regular-pair-as-base",
+      "lean_fragment": "    ((SasonCorona.normalizedLaplacian (SasonCorona.corona G₁ H)).charpoly =\n      (SasonCorona.normalizedLaplacian (SasonCorona.corona G₂ H)).charpoly) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi_{\\mathcal L(C(H,G_1))}&=\\chi_{\\mathcal L(C(H,G_2))}?",
+      "id": "regular-pair-as-attachment",
+      "lean_fragment": "    ((SasonCorona.normalizedLaplacian (SasonCorona.corona H G₁)).charpoly =\n      (SasonCorona.normalizedLaplacian (SasonCorona.corona H G₂)).charpoly)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Question 5.21 asks about the irregular nonisomorphic cospectral pairs in both items of Theorem 5.20. The frozen Lean proposition is a strengthening that asserts both equalities for every triple satisfying the listed input hypotheses, including triples whose output graphs are regular or isomorphic.",
+      "id": "scope-of-strengthening",
+      "lean_fragment": "  ∀ (V V' W : Type) [Fintype V] [Fintype V'] [Fintype W]\n    [DecidableEq V] [DecidableEq V'] [DecidableEq W]\n    (G₁ : SimpleGraph V) (G₂ : SimpleGraph V') (H : SimpleGraph W)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj] [DecidableRel H.Adj]\n    (d₁ d₂ : ℕ),\n    G₁.IsRegularOfDegree d₁ → G₂.IsRegularOfDegree d₂ →\n    (G₁.adjMatrix ℝ).charpoly = (G₂.adjMatrix ℝ).charpoly →\n    ((SasonCorona.normalizedLaplacian (SasonCorona.corona G₁ H)).charpoly =\n      (SasonCorona.normalizedLaplacian (SasonCorona.corona G₂ H)).charpoly) ∧\n    ((SasonCorona.normalizedLaplacian (SasonCorona.corona H G₁)).charpoly =\n      (SasonCorona.normalizedLaplacian (SasonCorona.corona H G₂)).charpoly)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57ffd1f5c8a241925fb90d22f7850b3a8646783c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states both real characteristic-polynomial equalities for every admissible input triple. Restricting each equality to the corresponding irregular nonisomorphic pairs answers Question 5.21 affirmatively.",
+      "credit": "Sason, Krupnik, Hamud and Berman pose Question 5.21 in arXiv:2412.20775v6. Theorem 5.20 cites Sonar and Srivastava for adjacency, ordinary Laplacian and signless Laplacian cospectrality. The pinned TrureTuring theorem proves both normalized-Laplacian equalities under the frozen hypotheses.",
+      "motivation": "Question 5.21 asks whether the irregular nonisomorphic pairs in both orders of Theorem 5.20 share their normalized-Laplacian spectrum. The normalization weights adjacency by the degrees of the base and copy vertices.",
+      "statement": "Let $G_1,G_2$ be finite simple undirected regular graphs with the same adjacency spectrum, and let $H$ be an arbitrary finite simple undirected graph. For graphs $G,H$, write $C(G,H)$ for the closed-neighborhood corona: retain $G$, attach a disjoint copy of $H$ at each vertex $v$ of $G$, and join every vertex in that copy to $v$ and all neighbors of $v$ in $G$.\n\nFor a graph $K$, write $A_K$ for its adjacency matrix, $D_K$ for its diagonal degree matrix, and\n$$\n\\mathcal L(K)=D_K^{-1/2}(D_K-A_K)D_K^{-1/2},\n$$\nwhere the inverse square-root degree is set to zero at isolated vertices. Write $\\chi_M$ for the characteristic polynomial of a matrix $M$.\n\nDoes the normalized-Laplacian cospectrality also hold in both orders of the coronas in Theorem 5.20? Specifically, is it true that\n$$\n\\begin{aligned}\n\\chi_{\\mathcal L(C(G_1,H))}&=\\chi_{\\mathcal L(C(G_2,H))},\\\\\n\\chi_{\\mathcal L(C(H,G_1))}&=\\chi_{\\mathcal L(C(H,G_2))}?\n\\end{aligned}\n$$\nQuestion 5.21 asks about the irregular nonisomorphic cospectral pairs in both items of Theorem 5.20. The frozen Lean proposition is a strengthening that asserts both equalities for every triple satisfying the listed input hypotheses, including triples whose output graphs are regular or isomorphic.",
+      "title": "Sason et al., Question 5.21 on normalized-Laplacian cospectrality of closed-neighborhood coronas"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对每组满足输入假设的图断言两项实特征多项式相等。分别将两项等式限制到原题指定的非正则、非同构图对，即得问题 5.21 的肯定答案。",
+      "credit": "Sason、Krupnik、Hamud 和 Berman 在 arXiv:2412.20775v6 提出问题 5.21。定理 5.20 引用 Sonar 和 Srivastava 的邻接、普通拉普拉斯和无符号拉普拉斯同谱结果。固定版本的 TrureTuring 定理在冻结假设下证明了两项归一化拉普拉斯等式。",
+      "motivation": "问题 5.21 询问定理 5.20 两种闭邻域冠积顺序下的非正则、非同构图对是否也具有相同的归一化拉普拉斯谱。归一化使用基图顶点与副本顶点的度数。",
+      "statement": "设 $G_1,G_2$ 为邻接谱相同的有限无向简单正则图，$H$ 为任意有限无向简单图。对图 $G,H$，以 $C(G,H)$ 表示闭邻域冠积：保留 $G$，在 $G$ 的每个顶点 $v$ 处附加一个互不相交的 $H$ 的副本，并将该副本中的每个顶点与 $v$ 及其在 $G$ 中的所有邻点连接。\n\n记图 $K$ 的邻接矩阵为 $A_K$，顶点度对角矩阵为 $D_K$，归一化拉普拉斯矩阵为\n$$\n\\mathcal L(K)=D_K^{-1/2}(D_K-A_K)D_K^{-1/2},\n$$\n其中孤立顶点的度的逆平方根规定为零。记矩阵 $M$ 的特征多项式为 $\\chi_M$。\n\n定理 5.20 中的两种冠积顺序是否也保持归一化拉普拉斯同谱性？具体而言，是否总有\n$$\n\\begin{aligned}\n\\chi_{\\mathcal L(C(G_1,H))}&=\\chi_{\\mathcal L(C(G_2,H))},\\\\\n\\chi_{\\mathcal L(C(H,G_1))}&=\\chi_{\\mathcal L(C(H,G_2))}?\n\\end{aligned}\n$$\n问题 5.21 针对定理 5.20 两项中的非正则、非同构同谱图对。冻结 Lean 命题为其加强版，断言对满足上述输入假设的所有三元组，两式均成立，构造结果为正则图或同构图的情况也包括在内。",
+      "title": "Sason 等人的问题 5.21：闭邻域冠积的归一化拉普拉斯同谱性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020032-9AA3-SasonClosedNeighborhoodCoronaNormalizedLaplacian",
+  "review_scope": {
+    "boundary_cases": "The target allows empty, disconnected and edgeless inputs. Degree zero maps to inverse-root scale zero. Isomorphic inputs and regular outcomes are included in the frozen universal target.",
+    "correspondence": {
+      "conclusion": "The first conjunct compares C(G1,H) with C(G2,H). The second compares C(H,G1) with C(H,G2). Both use real normalized-Laplacian characteristic polynomials, which determine the spectra with multiplicity.",
+      "correspondence": "Each excerpt occurs verbatim in the corrected frozen README and its Lean fragment occurs verbatim in the pinned target. The Chinese statement preserves the definitions, graph assumptions, comparisons and scope qualification.",
+      "definitions": "Definition 5.17 on p. 34 and Figure 10 on p. 35 give the base-and-copy adjacency. Section 2.3.1(4), p. 8, Eqs. (2.13)–(2.15), gives the normalized Laplacian and isolated-vertex convention.",
+      "hypotheses": "The two finite simple regular graphs have equal real adjacency characteristic polynomials. Their vertex types and degree witnesses are independently bound. The third graph is an arbitrary finite simple undirected graph.",
+      "reviewer": "site-review-Si2TZ7176P0IDGFRu0XtXGM7oBgJSRk_NtFB6THRG-4",
+      "scope": "The corrected manuscript identifies both irregular nonisomorphic pairs from the paper. The formal conjunction holds under the input hypotheses alone. For each original pair, instantiating the target gives the conjunction and projecting onto the relevant order gives the requested equality.",
+      "source_statement": "On p. 35 of arXiv:2412.20775v6, Question 5.21 asks whether the irregular pairs in both items of Theorem 5.20 are also normalized-Laplacian cospectral. The theorem describes the pairs as nonisomorphic and cospectral for adjacency, ordinary Laplacian and signless Laplacian."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the corona and normalized Laplacian locally. The proof cites the pinned TrureTuring theorem, whose definitions and decidable adjacency cases match those of the target.",
+    "domains": "There are three independent finite simple undirected graph inputs. The real square matrices and their characteristic polynomials are indexed using finite types. The degree witnesses are natural numbers.",
+    "nonvacuity": "The Shrikhande graph and the four-by-four rook graph share an adjacency spectrum and are six-regular. Taking H to have a single vertex produces irregular nonisomorphic pairs in both orders.",
+    "preparer": "site-publication-57ffd1f5c8a241925fb90d22f7850b3a8646783c",
+    "reviewer": "site-review-Si2TZ7176P0IDGFRu0XtXGM7oBgJSRk_NtFB6THRG-4",
+    "source_sha256": "e4ccf8fbbcd5c2e4fd7a2aa614b63cfe4b430474a94bb3f69bfa66552c2c4cc3",
+    "target_digest": "a65a22a81137fa6e6f6f6bbb0afc8cb75e76cbdc0427d22e07e60fecbbc5cc77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Igal Sason",
+      "Noam Krupnik",
+      "Suleiman Hamud",
+      "Abraham Berman"
+    ],
+    "locator": "§5.4, Question 5.21 and both items of Theorem 5.20, p. 35 (PDF p. 35). The closed-neighborhood corona is Definition 5.17, p. 34. The normalized Laplacian and the isolated-vertex convention are in §2.3.1(4), Eqs. (2.13)–(2.15), p. 8. The question is listed as open in §6.2, p. 41.",
+    "path": "README.md",
+    "prior_credit": "Sason, Krupnik, Hamud and Berman pose Question 5.21. Their Theorem 5.20 cites Sonar and Srivastava for adjacency, Laplacian and signless-Laplacian cospectrality. TrureTuring proves both normalized-Laplacian characteristic-polynomial equalities under the regularity and adjacency-cospectrality assumptions at the cited fixed revision. This stronger result applies in particular to the irregular nonisomorphic pairs named in the paper.",
+    "revision": "57ffd1f5c8a241925fb90d22f7850b3a8646783c",
+    "sha256": "e4ccf8fbbcd5c2e4fd7a2aa614b63cfe4b430474a94bb3f69bfa66552c2c4cc3"
+  },
+  "source_digest": "e4ccf8fbbcd5c2e4fd7a2aa614b63cfe4b430474a94bb3f69bfa66552c2c4cc3",
+  "sources": {
+    "README.md": {
+      "sha256": "e4ccf8fbbcd5c2e4fd7a2aa614b63cfe4b430474a94bb3f69bfa66552c2c4cc3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- Keep the base graph and attach a copy of H to each closed neighborhood. -/\ndef SasonCorona.corona {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) :\n    SimpleGraph (V ⊕ (V × W)) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inl v, .inr (u, _) => v = u ∨ G.Adj v u\n    | .inr (v, _), .inl u => u = v ∨ G.Adj u v\n    | .inr (v, w), .inr (u, z) => v = u ∧ H.Adj w z\n  symm := by\n    constructor\n    intro x y h\n    cases x with\n    | inl v =>\n      cases y with\n      | inl u => exact G.adj_symm h\n      | inr u => exact h\n    | inr v =>\n      cases y with\n      | inl u => exact h\n      | inr u => exact ⟨h.1.symm, H.adj_symm h.2⟩\n  loopless := by\n    constructor\n    intro x h\n    cases x with\n    | inl v => exact G.irrefl h\n    | inr v => exact H.irrefl h.2\n\ninstance {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W)\n    [DecidableEq V] [DecidableRel G.Adj] [DecidableRel H.Adj] :\n    DecidableRel (SasonCorona.corona G H).Adj :=\n  fun\n    | .inl v, .inl u => inferInstanceAs (Decidable (G.Adj v u))\n    | .inl v, .inr (u, _) => inferInstanceAs (Decidable (v = u ∨ G.Adj v u))\n    | .inr (v, _), .inl u => inferInstanceAs (Decidable (u = v ∨ G.Adj u v))\n    | .inr (v, w), .inr (u, z) => inferInstanceAs (Decidable (v = u ∧ H.Adj w z))\n\nnoncomputable def SasonCorona.inverseSqrtDegree {V : Type} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℝ :=\n  if G.degree v = 0 then 0 else (Real.sqrt (G.degree v : ℝ))⁻¹\n\nnoncomputable def SasonCorona.degreeScale {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  diagonal (SasonCorona.inverseSqrtDegree G)\n\n/-- Normalized Laplacian with zero inverse square-root degree at isolated vertices. -/\nnoncomputable def SasonCorona.normalizedLaplacian {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  SasonCorona.degreeScale G *\n    (diagonal (fun v => (G.degree v : ℝ)) - G.adjMatrix ℝ) *\n    SasonCorona.degreeScale G\n\n/-- Sason, Krupnik, Hamud and Berman, Question 5.21. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V V' W : Type) [Fintype V] [Fintype V'] [Fintype W]\n    [DecidableEq V] [DecidableEq V'] [DecidableEq W]\n    (G₁ : SimpleGraph V) (G₂ : SimpleGraph V') (H : SimpleGraph W)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj] [DecidableRel H.Adj]\n    (d₁ d₂ : ℕ),\n    G₁.IsRegularOfDegree d₁ → G₂.IsRegularOfDegree d₂ →\n    (G₁.adjMatrix ℝ).charpoly = (G₂.adjMatrix ℝ).charpoly →\n    ((SasonCorona.normalizedLaplacian (SasonCorona.corona G₁ H)).charpoly =\n      (SasonCorona.normalizedLaplacian (SasonCorona.corona G₂ H)).charpoly) ∧\n    ((SasonCorona.normalizedLaplacian (SasonCorona.corona H G₁)).charpoly =\n      (SasonCorona.normalizedLaplacian (SasonCorona.corona H G₂)).charpoly)\n",
+    "state": "preparing",
+    "target_digest": "a65a22a81137fa6e6f6f6bbb0afc8cb75e76cbdc0427d22e07e60fecbbc5cc77"
+  },
+  "target_id": "proposition"
+}
