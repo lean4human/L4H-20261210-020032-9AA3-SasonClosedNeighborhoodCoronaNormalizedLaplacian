@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal domain allows empty vertex types, isolated vertices and disconnected graphs.",
+      "clause": "finite-graphs",
+      "conclusion": "The same three inputs occur in both orders of the normalized-Laplacian comparison.",
+      "definitions": "Mathlib SimpleGraph represents a symmetric, irreflexive adjacency relation and therefore an undirected simple graph.",
+      "dependencies": "The target imports Mathlib, which supplies SimpleGraph, Fintype and the finite matrix types.",
+      "hypotheses": "The Fintype instances supply finiteness. Decidable equality and adjacency supply matrix indexing and entries for finite graphs.",
+      "nonvacuity": "Two relabelled copies of a single edge with a three-vertex path as H satisfy the graph domain.",
+      "quantifiers": "The target universally binds three independently labelled finite vertex types and one graph on each.",
+      "scope_and_credit": "The graph domain implements the conventions of the survey and the three input roles in Theorem 5.20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is admitted. With no vertices, the degree predicates on the empty graph are vacuously satisfied.",
+      "clause": "regularity",
+      "conclusion": "Both corona order comparisons use the same regular graph pair and the same arbitrary H.",
+      "definitions": "An IsRegularOfDegree witness states that every vertex of the specified graph has the claimed degree.",
+      "dependencies": "Mathlib supplies SimpleGraph.IsRegularOfDegree. Target lines 62–63 list the independent degree premises.",
+      "hypotheses": "The regularity assumptions apply to G1 and G2. H remains an arbitrary finite third graph.",
+      "nonvacuity": "The Shrikhande graph and the four-by-four rook graph are both six-regular, so regularity permits distinct graphs.",
+      "quantifiers": "The two natural-number degrees are universally quantified and passed into the two regularity implications.",
+      "scope_and_credit": "Theorem 5.20 states that the two compared inputs are regular and allows any third graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty adjacency matrices have characteristic polynomial one, which also accounts for their zero vertex counts.",
+      "clause": "adjacency-cospectrality",
+      "conclusion": "This input equality supplies the adjacency cospectrality hypothesis of both output equalities.",
+      "definitions": "The roots with multiplicity of the characteristic polynomial of a real symmetric adjacency matrix are its eigenvalue multiset.",
+      "dependencies": "Mathlib supplies real adjacency matrices and Matrix.charpoly over real coefficients.",
+      "hypotheses": "The regularity premises precede this equality. Equality of the monic characteristic polynomials also implies equal vertex counts.",
+      "nonvacuity": "The paper gives the common adjacency spectrum of the Shrikhande graph and the four-by-four rook graph in Section 6.2.",
+      "quantifiers": "Once the finite graph inputs are chosen, one adjacency characteristic-polynomial equality is assumed for their regular pair.",
+      "scope_and_credit": "Theorem 5.20 supplies cospectral input graphs. The survey defines a spectrum as a multiset in Section 2.3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty base yields an empty corona. An empty attached graph leaves the base graph on the left summand.",
+      "clause": "closed-neighborhood-corona",
+      "conclusion": "The constructed adjacency is the closed-neighborhood corona used on all four matrices in the target conclusion.",
+      "definitions": "Base edges follow G and internal copy edges follow H at equal copy indices. Cross edges use equality or adjacency of base indices.",
+      "dependencies": "Target lines 6–39 and pinned Blocks.lean lines 36–67 give corresponding graph definitions and decidable adjacency instances with identical case bodies.",
+      "hypotheses": "Each of the graphs is simple. The disjoint-sum vertex type distinguishes base and attached vertices even when their labels overlap.",
+      "nonvacuity": "With a single-vertex base and a single-vertex attached graph, the cross branch makes their corona a single edge.",
+      "quantifiers": "For any base and attached graph, the left summand lists base vertices and the product in the right summand lists every copy vertex.",
+      "scope_and_credit": "Definition 5.17 and Figure 10 give the graph operation used in both items of Theorem 5.20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex has zero degreeScale entry and its row and column of the resulting matrix are zero.",
+      "clause": "normalized-laplacian",
+      "conclusion": "Multiplication by the degreeScale matrix on both sides gives the normalized Laplacian whose characteristic polynomial is compared.",
+      "definitions": "The degreeScale matrix is diagonal with inverse-square-root degrees. The middle matrix subtracts adjacency from diagonal degree.",
+      "dependencies": "Target lines 41–47 define inverse-root scaling. Mathlib supplies real square root, diagonal matrices and matrix multiplication.",
+      "hypotheses": "Finiteness and decidability provide the real finite matrices. The definition imposes no positive-degree or connectivity premise.",
+      "nonvacuity": "For a single edge the scale is the identity and the normalized Laplacian equals the degree-minus-adjacency matrix.",
+      "quantifiers": "The definition applies to each finite simple graph K, including each of the four coronas in the conclusion.",
+      "scope_and_credit": "Section 2.3.1(4), p. 8, Eqs. (2.13)–(2.15), defines the normalization. Eqs. (2.10)–(2.11) specify the middle degree-minus-adjacency matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule stays defined on edgeless graphs and accommodates an empty matrix when the vertex type is empty.",
+      "clause": "isolated-vertices",
+      "conclusion": "Applying the scale on the left and right gives a zero row and column for each isolated vertex.",
+      "definitions": "The scale entry is zero at degree zero and the inverse of the real square root of the degree at positive degree.",
+      "dependencies": "The branch is explicit in Target line 43 and the diagonal matrix made from it is in lines 45–47.",
+      "hypotheses": "The condition branches on the actual natural-number degree and requires no global minimum-degree hypothesis.",
+      "nonvacuity": "A graph consisting of one isolated vertex gives the one-by-one zero normalized Laplacian.",
+      "quantifiers": "Each vertex of the finite graph receives its scale entry by the same degree test.",
+      "scope_and_credit": "The convention comes from the sentence following Eq. (2.14) and agrees with the otherwise case of Eq. (2.15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If H is empty this order still compares the two base graphs, and the degree-zero convention still applies.",
+      "clause": "regular-pair-as-base",
+      "conclusion": "The first conjunct compares the normalized-Laplacian characteristic polynomials with H fixed as the attached graph.",
+      "definitions": "The compared polynomials come from the real normalized Laplacians of C(G1,H) and C(G2,H).",
+      "dependencies": "This equality directly uses the frozen corona and normalized-Laplacian definitions and Mathlib Matrix.charpoly.",
+      "hypotheses": "The two regularity premises and the input adjacency characteristic-polynomial equality are the global hypotheses.",
+      "nonvacuity": "The two six-regular 16-vertex nonisomorphic examples in Section 6.2 and a one-vertex H give irregular coronas with base degree 13 and copy degree 7. The degree classes identify the embedded base graphs.",
+      "quantifiers": "For every allowed regular pair and every finite H, the first equality uses the pair as base graphs.",
+      "scope_and_credit": "Question 5.21 includes the irregular nonisomorphic pairs in Theorem 5.20 item 1. The first equality answers their comparison by specializing the input triple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If H has no vertices both coronas in this order are empty and the characteristic polynomials are the same.",
+      "clause": "regular-pair-as-attachment",
+      "conclusion": "The second conjunct compares the normalized-Laplacian characteristic polynomials with the regular pair in the copies.",
+      "definitions": "The compared polynomials come from the real normalized Laplacians of C(H,G1) and C(H,G2).",
+      "dependencies": "The graph operation has its factors reversed in lines 67–68, and the normalized Laplacian and polynomial dependencies are the same.",
+      "hypotheses": "H retains its unrestricted finite graph status when used as the base. The two attached graphs carry the shared spectral premise.",
+      "nonvacuity": "With the same six-regular 16-vertex pair and a one-vertex H, each corona is a cone with a unique degree-16 apex and degree-7 copy vertices. Removing the apex recovers the respective nonisomorphic attached graph.",
+      "quantifiers": "For every allowed regular pair and every finite H, the second equality fixes H as the base graph.",
+      "scope_and_credit": "Question 5.21 includes the irregular nonisomorphic pairs in Theorem 5.20 item 2. The second equality answers their comparison by specializing the input triple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With all three inputs single-vertex graphs the outcomes in each order are isomorphic single edges, and the stronger target still applies.",
+      "clause": "scope-of-strengthening",
+      "conclusion": "For either original pair, instantiate the universal implication at its inputs and project to the equality for its corona order.",
+      "definitions": "Both orders use the closed-neighborhood corona operation and normalized-Laplacian convention stated in the source.",
+      "dependencies": "The implication to the original question uses both comparisons in Target lines 65–68 and the two pairs in Theorem 5.20 on p. 35.",
+      "hypotheses": "Both regularity witnesses and adjacency characteristic-polynomial equality suffice for the frozen implication. The paper question refers to the irregular nonisomorphic output pairs.",
+      "nonvacuity": "The six-regular Shrikhande and four-by-four rook graphs with a single-vertex third graph give irregular nonisomorphic outcomes in both orders.",
+      "quantifiers": "The frozen proposition quantifies over every triple satisfying the graph and spectral input premises, including every original instance.",
+      "scope_and_credit": "The survey authors pose the question about the two irregular nonisomorphic pairs. The pinned TrureTuring theorem proves the universal strengthening.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2beb334a50f1ee6418118a7d25b933444cff53c32700db0090cebd63fcfd331b",
+  "repository": "lean4human/L4H-20261210-020032-9AA3-SasonClosedNeighborhoodCoronaNormalizedLaplacian",
+  "reviewer_operation": "site-review-Si2TZ7176P0IDGFRu0XtXGM7oBgJSRk_NtFB6THRG-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The corrected frozen README states the finite simple undirected graph domain, the regularity and adjacency cospectrality of the pair, the corona definition, the normalization with its isolated-vertex convention, and both characteristic-polynomial comparisons. Both languages preserve this content. The two comparisons correspond to items 1 and 2 of Theorem 5.20 respectively. Question 5.21 concerns the irregular nonisomorphic pairs described there. Every such pair comes from inputs covered by the frozen target, so each relevant conjunct gives the original equality. The corrected attribution credits the survey authors for the question, reference [93] for the earlier three-matrix result, and TrureTuring for the stronger normalized-Laplacian result.",
+  "source_digest": "e4ccf8fbbcd5c2e4fd7a2aa614b63cfe4b430474a94bb3f69bfa66552c2c4cc3",
+  "target_id": "proposition"
+}
